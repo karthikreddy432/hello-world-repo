@@ -1,6 +1,6 @@
 name: Hello World
 on:
-    push
+    workflow_dispatch:
 
 jobs:
     hello-job:
@@ -8,3 +8,8 @@ jobs:
         steps:
             - name: Echo text
               run: echo "Hello,World!"
+        steps:
+            - name: From Python
+              shell: python
+              run: print("Hello,World!")
+              id: python
